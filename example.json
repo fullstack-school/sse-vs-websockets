@@ -1,0 +1,14 @@
+{
+  "name": "sse-vs-websockets",
+  "title": "SSE vs WebSockets for LLM streams, tested behind nginx",
+  "article": "https://fullstack.school/sse-vs-websockets/",
+  "measured": {
+    "on": "19 Dec 2026, Chromium 156 headless, nginx 1.26.3, Node 24.23.0, Linux 6.12 (AMD EPYC 7B13)",
+    "items": [
+      { "value": "2,013 ms", "label": "until the first token of a 2-second SSE answer reached the browser through a stock nginx proxy_pass, all 40 at once (54 ms direct)" },
+      { "value": "3 runs", "label": "of the model in 140 s for an EventSource stream silent for 70 s: nginx cut it at 60 s, the browser asked again, nothing shown" },
+      { "value": "30 tokens", "label": "the model made after the stop button on every transport when the server didn't stop it on close; 0 when it did, through nginx too" }
+    ]
+  },
+  "tryInXano": false
+}
